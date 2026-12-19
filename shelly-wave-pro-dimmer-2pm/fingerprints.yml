@@ -1,0 +1,7 @@
+zwaveManufacturer:
+  - id: "Shelly/WaveProDimmer2PM"
+    deviceLabel: "Shelly Wave Pro Dimmer 2PM"
+    manufacturerId: 0x0460
+    productType: 0x0001
+    productId: 0x0082
+    deviceProfileName: shelly-pro-dimmer-2pm

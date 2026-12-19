@@ -1,0 +1,412 @@
+name: shelly-pro-dimmer-2pm
+components:
+  - id: main
+    label: "Dimmer 1 (O1)"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: powerMeter
+        version: 1
+      - id: energyMeter
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light
+  - id: dimmer2
+    label: "Dimmer 2 (O2)"
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: powerMeter
+        version: 1
+      - id: energyMeter
+        version: 1
+    categories:
+      - name: Light
+
+preferences:
+  # --- CALIBRAZIONE ---
+  - name: "calibrateO1"
+    title: "Calibrazione Dimmer 1 (Par 78)"
+    description: "Imposta su 'Avvia' per calibrare O1 (il LED giallo lampeggia)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Inattivo"
+        "1": "Avvia Calibrazione O1"
+      default: "0"
+
+  - name: "calibrateO2"
+    title: "Calibrazione Dimmer 2 (Par 89)"
+    description: "Imposta su 'Avvia' per calibrare O2 (il LED giallo lampeggia)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Inattivo"
+        "1": "Avvia Calibrazione O2"
+      default: "0"
+
+  # --- MODALITA' TASTI FISICI (SW1 - SW4) ---
+  - name: "sw1Type"
+    title: "SW1 Tipo di tasto (Par 1)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Push button)"
+        "1": "Interruttore (Chiuso=ON/Aperto=OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "0"
+
+  - name: "sw2Type"
+    title: "SW2 Tipo di tasto (Par 2)"
+    description: "Inattivo se Dual Button SW1/SW2 è attivo"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Push button)"
+        "1": "Interruttore (Chiuso=ON/Aperto=OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "0"
+
+  - name: "sw3Type"
+    title: "SW3 Tipo di tasto (Par 3)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Push button)"
+        "1": "Interruttore (Chiuso=ON/Aperto=OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "0"
+
+  - name: "sw4Type"
+    title: "SW4 Tipo di tasto (Par 4)"
+    description: "Inattivo se Dual Button SW3/SW4 è attivo"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Push button)"
+        "1": "Interruttore (Chiuso=ON/Aperto=OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "0"
+
+  - name: "sw12Dual"
+    title: "SW1 & SW2 Doppio Pulsante (Par 131)"
+    description: "Solo per pulsanti: SW1 alza / SW2 abbassa"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Inattivo"
+        "1": "Attivo"
+      default: "0"
+
+  - name: "sw34Dual"
+    title: "SW3 & SW4 Doppio Pulsante (Par 132)"
+    description: "Solo per pulsanti: SW3 alza / SW4 abbassa"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Inattivo"
+        "1": "Attivo"
+      default: "0"
+
+  # --- DETACH MODE (SW1 - SW4) ---
+  - name: "sw1Detach"
+    title: "SW1 Detach Mode (Par 7)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale"
+        "1": "Scollegato (Detached)"
+      default: "0"
+
+  - name: "sw2Detach"
+    title: "SW2 Detach Mode (Par 8)"
+    description: "Per Normale richiede Par 131 = Attivo"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale"
+        "1": "Scollegato (Detached)"
+      default: "1"
+
+  - name: "sw3Detach"
+    title: "SW3 Detach Mode (Par 9)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale"
+        "1": "Scollegato (Detached)"
+      default: "0"
+
+  - name: "sw4Detach"
+    title: "SW4 Detach Mode (Par 10)"
+    description: "Per Normale richiede Par 132 = Attivo"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale"
+        "1": "Scollegato (Detached)"
+      default: "0"
+
+  # --- DIMMERAZIONE E LUMINOSITA' ---
+  - name: "minDimO1"
+    title: "O1 Luminosità Minima % (Par 123)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 98
+      default: 15
+
+  - name: "maxDimO1"
+    title: "O1 Luminosità Massima % (Par 121)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 99
+      default: 99
+
+  - name: "minDimO2"
+    title: "O2 Luminosità Minima % (Par 124)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 98
+      default: 15
+
+  - name: "maxDimO2"
+    title: "O2 Luminosità Massima % (Par 122)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 99
+      default: 99
+
+  - name: "minToggleO1"
+    title: "O1 Lum. minima accensione (Par 129)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 99
+      default: 15
+
+  - name: "minToggleO2"
+    title: "O2 Lum. minima accensione (Par 130)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 99
+      default: 15
+
+  - name: "dimTimeO1"
+    title: "O1 Dissolvenza breve (Par 125)"
+    description: "Secondi (1 - 10)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 10
+      default: 3
+
+  - name: "dimTimeO2"
+    title: "O2 Dissolvenza breve (Par 126)"
+    description: "Secondi (1 - 10)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 10
+      default: 3
+
+  - name: "fadeRateO1"
+    title: "O1 Velocità dimmer tasto (Par 127)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Carico non dimmerabile"
+        "1": "5% / sec"
+        "2": "7% / sec"
+        "3": "10% / sec (Default)"
+        "4": "15% / sec"
+        "5": "20% / sec"
+      default: "3"
+
+  - name: "fadeRateO2"
+    title: "O2 Velocità dimmer tasto (Par 128)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "1": "5% / sec"
+        "2": "7% / sec"
+        "3": "10% / sec (Default)"
+        "4": "15% / sec"
+        "5": "20% / sec"
+      default: "3"
+
+  # --- BLACKOUT E TIMER ---
+  - name: "restoreO1"
+    title: "O1 Stato dopo blackout (Par 17)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Ripristina ultimo stato"
+        "1": "Resta spento"
+      default: "0"
+
+  - name: "restoreO2"
+    title: "O2 Stato dopo blackout (Par 18)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Ripristina ultimo stato"
+        "1": "Resta spento"
+      default: "0"
+
+  - name: "autoOffO1"
+    title: "O1 Timer Auto-OFF (Par 19)"
+    description: "0 = disabilitato (1 - 32535)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 32535
+      default: 0
+
+  - name: "autoOnO1"
+    title: "O1 Timer Auto-ON (Par 20)"
+    description: "0 = disabilitato (1 - 32535)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 32535
+      default: 0
+
+  - name: "timerUnitO1"
+    title: "O1 Unità Timer (Par 25)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Secondi"
+        "1": "Millisecondi"
+      default: "0"
+
+  - name: "autoOffO2"
+    title: "O2 Timer Auto-OFF (Par 21)"
+    description: "0 = disabilitato (1 - 32535)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 32535
+      default: 0
+
+  - name: "autoOnO2"
+    title: "O2 Timer Auto-ON (Par 22)"
+    description: "0 = disabilitato (1 - 32535)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 32535
+      default: 0
+
+  - name: "timerUnitO2"
+    title: "O2 Unità Timer (Par 26)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Secondi"
+        "1": "Millisecondi"
+      default: "0"
+
+  # --- REPORT CONSUMI ---
+  - name: "powerRepO1"
+    title: "O1 Report var. potenza (Par 36)"
+    description: "0 = disabilitato, 1-100%"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 100
+      default: 10
+
+  - name: "powerRepO2"
+    title: "O2 Report var. potenza (Par 37)"
+    description: "0 = disabilitato, 1-100%"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 100
+      default: 10
+
+  - name: "minTimeRepO1"
+    title: "O1 Intervallo report (Par 39)"
+    description: "0 = disabilitato, 1-120s (consigliato >= 30s)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 120
+      default: 30
+
+  - name: "minTimeRepO2"
+    title: "O2 Intervallo report (Par 40)"
+    description: "0 = disabilitato, 1-120s (consigliato >= 30s)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 120
+      default: 30
+
+  # --- SISTEMA ---
+  - name: "swInclusion"
+    title: "Esclusione da tasti SW (Par 118)"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Non consentire"
+        "1": "Consenti"
+      default: "0"
+
+  - name: "remoteReboot"
+    title: "Riavvio remoto dispositivo (Par 117)"
+    description: "Imposta su 'Riavvia' solo in caso di problemi"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Inattivo"
+        "1": "Riavvia Shelly"
+      default: "0"

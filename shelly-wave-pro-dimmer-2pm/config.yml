@@ -1,0 +1,4 @@
+name: 'Shelly Wave Pro Dimmer 2PM'
+packageKey: 'shelly-wave-pro-dimmer-2pm'
+permissions:
+  zwave: {}
