@@ -1,0 +1,4 @@
+name: 'Shelly Wave i4 DC as Sensors'
+packageKey: 'shelly-wave-i4-dc-as-sensors'
+permissions:
+  zwave: {}

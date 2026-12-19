@@ -1,0 +1,142 @@
+name: shelly-wave-i4-dc
+components:
+  - id: main
+    label: "Ingresso 1 (SW1)"
+    capabilities:
+      - id: contactSensor
+        version: 1
+      - id: button
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: ContactSensor
+  - id: input2
+    label: "Ingresso 2 (SW2)"
+    capabilities:
+      - id: contactSensor
+        version: 1
+      - id: button
+        version: 1
+    categories:
+      - name: ContactSensor
+  - id: input3
+    label: "Ingresso 3 (SW3)"
+    capabilities:
+      - id: contactSensor
+        version: 1
+      - id: button
+        version: 1
+    categories:
+      - name: ContactSensor
+  - id: input4
+    label: "Ingresso 4 (SW4)"
+    capabilities:
+      - id: contactSensor
+        version: 1
+      - id: button
+        version: 1
+    categories:
+      - name: ContactSensor
+
+preferences:
+  # --- TIPO DI INGRESSO (PAR 1 - 4) ---
+  - name: "sw1Type"
+    title: "SW1 Tipo ingresso (Par 1)"
+    description: "Per un sensore usa 'Sensore / Interruttore (ON/OFF)'"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Momentary)"
+        "1": "Sensore / Interruttore (ON/OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "1"
+
+  - name: "sw2Type"
+    title: "SW2 Tipo ingresso (Par 2)"
+    description: "Per un sensore usa 'Sensore / Interruttore (ON/OFF)'"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Momentary)"
+        "1": "Sensore / Interruttore (ON/OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "1"
+
+  - name: "sw3Type"
+    title: "SW3 Tipo ingresso (Par 3)"
+    description: "Per un sensore usa 'Sensore / Interruttore (ON/OFF)'"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Momentary)"
+        "1": "Sensore / Interruttore (ON/OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "1"
+
+  - name: "sw4Type"
+    title: "SW4 Tipo ingresso (Par 4)"
+    description: "Per un sensore usa 'Sensore / Interruttore (ON/OFF)'"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Pulsante (Momentary)"
+        "1": "Sensore / Interruttore (ON/OFF)"
+        "2": "Interruttore (Cambia stato)"
+      default: "1"
+
+  # --- INVERSIONE LOGICA SENSORE (SOLO SOFTWARE) ---
+  - name: "invertSw1"
+    title: "SW1 Logica Sensore"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale (ON=Chiuso / OFF=Aperto)"
+        "1": "Invertito (ON=Aperto / OFF=Chiuso)"
+      default: "0"
+
+  - name: "invertSw2"
+    title: "SW2 Logica Sensore"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale (ON=Chiuso / OFF=Aperto)"
+        "1": "Invertito (ON=Aperto / OFF=Chiuso)"
+      default: "0"
+
+  - name: "invertSw3"
+    title: "SW3 Logica Sensore"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale (ON=Chiuso / OFF=Aperto)"
+        "1": "Invertito (ON=Aperto / OFF=Chiuso)"
+      default: "0"
+
+  - name: "invertSw4"
+    title: "SW4 Logica Sensore"
+    required: false
+    preferenceType: enumeration
+    definition:
+      options:
+        "0": "Normale (ON=Chiuso / OFF=Aperto)"
+        "1": "Invertito (ON=Aperto / OFF=Chiuso)"
+      default: "0"
+
+  # --- LED ---
+  - name: "ledIntensity"
+    title: "Intensità LED % (Par 105)"
+    description: "Luminosità del LED sullo Shelly (0 - 100)"
+    required: false
+    preferenceType: integer
+    definition:
+      minimum: 0
+      maximum: 100
+      default: 100
